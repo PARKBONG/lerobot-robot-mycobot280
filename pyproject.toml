@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# LeRobot's register_third_party_plugins() imports installed distributions whose name starts with
+# `lerobot_robot_` by that exact name, so it must stay the importable module name (underscores).
+name = "lerobot_robot_mycobot280"
+version = "0.1.0"
+description = "LeRobot plugin for the Elephant Robotics myCobot 280, with keyboard teleoperation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "bonggyeong" }]
+requires-python = ">=3.12"
+keywords = ["lerobot", "mycobot", "mycobot280", "elephant-robotics", "robot", "teleoperation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "lerobot[dataset,pynput-dep]>=0.7.0",
+    "numpy>=1.24",
+    "pymycobot>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/PARKBONG/lerobot-robot-mycobot280"
+Issues = "https://github.com/PARKBONG/lerobot-robot-mycobot280/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.16.1",
+]
+
+[tool.setuptools]
+packages = ["lerobot_robot_mycobot280"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
